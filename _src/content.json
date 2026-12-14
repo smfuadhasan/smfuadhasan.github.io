@@ -1,0 +1,337 @@
+{
+  "name": "S M Fuad Hasan",
+  "title": "Development Practitioner",
+  "tagline": "Empowering marginalized children and youth through safeguarding, skills training and inclusive development.",
+  "photo": "https://fuadhasan.carrd.co/assets/images/image01.jpg?v=c9d896f2",
+  "about_short": "Over 7 years in the development and TVET sectors, specializing in social inclusion, gender equality, safeguarding and inclusive technical education for underprivileged communities.",
+  "about": "With over 7 years of experience in the development and TVET sectors, I specialize in social inclusion, gender equality, safeguarding and inclusive technical education for underprivileged communities. I have worked with organizations including UCEP Bangladesh, BESI and BNPS to empower marginalized youth, especially women and persons with disabilities, through skills development, entrepreneurship training and rights-based community engagement.",
+  "contact": [
+    {
+      "label": "Email",
+      "url": "mailto:fhasan9442@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/fhasan07"
+    },
+    {
+      "label": "WhatsApp",
+      "url": "https://wa.me/message/ZG5DTS6EXL2UI1?src=qr"
+    },
+    {
+      "label": "Academia.edu",
+      "url": "https://independent.academia.edu/FuadHasan723"
+    }
+  ],
+  "same_as": [
+    "https://www.linkedin.com/in/fhasan07",
+    "https://independent.academia.edu/FuadHasan723",
+    "https://fuadhasan.carrd.co"
+  ],
+  "cv_download": "https://drive.google.com/drive/folders/1KM4VZXgwj3TTsftLVChwd7avaZO2faSP?usp=sharing",
+  "experience": [
+    {
+      "role": "Program Associate (Acting)",
+      "org": "UCEP Bangladesh",
+      "url": "https://www.ucepbd.org",
+      "period": "June 2026 – Present",
+      "place": "Chattogram Region"
+    },
+    {
+      "role": "Facilitator: Social Inclusion & Employment",
+      "org": "UCEP Bangladesh",
+      "url": "https://www.ucepbd.org",
+      "period": "January 2023 – Present",
+      "place": "Chattogram Region"
+    },
+    {
+      "role": "Education Consultant",
+      "org": "BESI Private Limited",
+      "url": "https://besibd.com",
+      "period": "January 2022 – December 2022",
+      "place": "Panthapath, Dhaka"
+    },
+    {
+      "role": "Trainer cum Coordinator",
+      "org": "Bangladesh Nari Progati Sangha",
+      "url": "https://bnps.org",
+      "period": "October 2019 – December 2021",
+      "place": "Habiganj, Sylhet"
+    }
+  ],
+  "education": [
+    {
+      "degree": "MBA, Accounting",
+      "at": "Brindaban Govt. College, Habiganj · National University",
+      "year": "2019"
+    },
+    {
+      "degree": "BBA, Accounting",
+      "at": "Brindaban Govt. College, Habiganj · National University",
+      "year": "2018"
+    },
+    {
+      "degree": "HSC, Business Studies",
+      "at": "Shaistaganj Degree College · Sylhet Board",
+      "year": "2014"
+    },
+    {
+      "degree": "SSC, Business Studies",
+      "at": "Shaistaganj High School · Sylhet Board",
+      "year": "2012"
+    }
+  ],
+  "training": [
+    [
+      "Advocacy and Communication",
+      "UCEP Bangladesh, 2 days"
+    ],
+    [
+      "ToT: Gender Equality",
+      "UCEP Bangladesh, 2 days"
+    ],
+    [
+      "ToT: Safeguarding, Gender, SRHR, Psychosocial Counselling",
+      "UCEP Bangladesh, 4 days"
+    ],
+    [
+      "PSEA & Harassment Prevention",
+      "UCEP Bangladesh, 2 days"
+    ],
+    [
+      "Orientation on PRA Tools",
+      "Partners in Health and Development, 4 days"
+    ],
+    [
+      "ToT: Women's Empowerment & Safe Migration",
+      "BNPS, 5 days"
+    ],
+    [
+      "Staff Capacity Building on Gender & GBV",
+      "BNPS, 2 days"
+    ]
+  ],
+  "skills": {
+    "Professional": [
+      "Gender Equality & Social Inclusion",
+      "Safeguarding, PSEA & Child Protection",
+      "Social Analysis & Community Mobilization",
+      "Training Facilitation & Capacity Building",
+      "Job Placement, Career Counselling & Industry Linkage",
+      "SRHR, MHM & GBV Awareness",
+      "Entrepreneurship Development",
+      "Partnership & Stakeholder Engagement",
+      "Reporting, Documentation & Case Studies",
+      "Youth Engagement"
+    ],
+    "Digital & ICT": [
+      "MS Office & 365",
+      "Google Workspace",
+      "Windows / Linux",
+      "Basic hardware maintenance",
+      "Kobo",
+      "SPSS",
+      "Photoshop",
+      "Illustrator",
+      "Digital Marketing & Social Media",
+      "Video Editing",
+      "YouTube Management"
+    ]
+  },
+  "projects": [
+    {
+      "slug": "asset",
+      "title": "ASSET",
+      "summary": "Accelerating and Strengthening Skills for Economic Transformation.",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/asset-project"
+    },
+    {
+      "slug": "futuremakers",
+      "title": "Futuremakers",
+      "summary": "Project by Standard Chartered Bank.",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/future-maker"
+    },
+    {
+      "slug": "nhrdf",
+      "title": "NHRDF",
+      "summary": "National Human Resource Development Fund, funded by NSDA.",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/nhrdf-nsda"
+    },
+    {
+      "slug": "grivet",
+      "title": "GRiVET",
+      "summary": "Inclusive, gender-responsive TVET, funded by GAC.",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/grivet-gac"
+    },
+    {
+      "slug": "quest",
+      "title": "QuEST",
+      "summary": "Skills training and technical education, funded by DFAT.",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/quest-dfat"
+    },
+    {
+      "slug": "kik",
+      "title": "KiK",
+      "summary": "Technical and vocational education.",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/kik"
+    },
+    {
+      "slug": "prottoy",
+      "title": "PROTTOY",
+      "summary": "Skills and entrepreneurship for youth (DSS).",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/prottoy"
+    },
+    {
+      "slug": "tbip",
+      "title": "TBIP",
+      "summary": "Bringing youth from underprivileged and worker families into TVET (MoLE).",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/tbip-mole"
+    },
+    {
+      "slug": "sicip",
+      "title": "SICIP",
+      "summary": "Skills for Industry Competitiveness and Innovation Program.",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/sicipseip"
+    },
+    {
+      "slug": "byets",
+      "title": "BYETS",
+      "summary": "Digital skills for ICT careers (Swisscontact and the Netherlands).",
+      "url": ""
+    },
+    {
+      "slug": "work-in-freedom",
+      "title": "Work in Freedom",
+      "summary": "Women's safe migration and empowerment (ILO).",
+      "url": "https://sites.google.com/view/smfuadhasan/projects/fmow-ilo"
+    }
+  ],
+  "tools": [
+    {
+      "title": "EziBzi",
+      "status": "In testing",
+      "summary": "A small offline Windows app that makes personalised DOCX and PDF documents from templates."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Computer Operation",
+      "by": "BNQF Level III",
+      "url": "https://www.skillsportal.gov.bd/#/rpl/certificate-view/?rplCandidateId=rDRvfFI5pITq81JdzsrOEA%3D%3D"
+    },
+    {
+      "title": "IT Support Technician",
+      "by": "NTVQF Level I",
+      "url": "http://www.btebcbt.gov.bd/utility/certified_list_anytext?search=14107236323000004"
+    },
+    {
+      "title": "Rod Binding",
+      "by": "BNQF Level II",
+      "url": "https://www.skillsportal.gov.bd/#/rpl/certificate-view/?rplCandidateId=JtD0iAeOr8RbgTqlEoHNRQ%3D%3D"
+    },
+    {
+      "title": "Child Rights & Protection",
+      "by": "UNICEF Agora",
+      "url": ""
+    },
+    {
+      "title": "Gender IQ",
+      "by": "UN Women",
+      "url": ""
+    },
+    {
+      "title": "KoboToolbox",
+      "by": "UNICEF Agora",
+      "url": ""
+    },
+    {
+      "title": "Safe Migration & Human Trafficking",
+      "by": "USAID",
+      "url": ""
+    },
+    {
+      "title": "GBV in Emergencies",
+      "by": "UNICEF",
+      "url": ""
+    },
+    {
+      "title": "Google Analytics",
+      "by": "Google",
+      "url": ""
+    },
+    {
+      "title": "Cyber Hygiene",
+      "by": "Sajida Foundation",
+      "url": ""
+    },
+    {
+      "title": "Green Entrepreneurship",
+      "by": "",
+      "url": ""
+    },
+    {
+      "title": "SDGs for Youth: My Goal, My Responsibility",
+      "by": "",
+      "url": ""
+    },
+    {
+      "title": "Indigenous Peoples and Biodiversity Linkages",
+      "by": "",
+      "url": ""
+    },
+    {
+      "title": "Effective Communication for Indigenous Leaders",
+      "by": "",
+      "url": ""
+    }
+  ],
+  "publications": [
+    {
+      "title": "Life and Struggle of Tea Labourers in Bangladesh: A Legacy of Exploitation and Resilience",
+      "url": "https://www.academia.edu/129495867/Life_and_Struggle_of_Tea_Labourers_in_Bangladesh_A_Legacy_of_Exploitation_and_Resilience"
+    }
+  ],
+  "posts": [],
+  "gallery": [
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/111f6220.jpg?v=c9d896f2",
+      "caption": "EDT for SSC Vocational"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/5c1a75d7.jpg?v=c9d896f2",
+      "caption": "Industry visit for graduate trainees"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/7fd0bc8b.jpg?v=c9d896f2",
+      "caption": "After training on social inclusion and gender equality with UCEP SMT"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/9820e4b8.jpg?v=c9d896f2",
+      "caption": "NGO coordination meeting"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/9899b25d.jpg?v=c9d896f2",
+      "caption": "EDT for NEET youth"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/f8602d9b.jpg?v=c9d896f2",
+      "caption": "Training on MIS"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/e9131ee1.jpg?v=c9d896f2",
+      "caption": "Community meeting"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/39c4280e.jpg?v=c9d896f2",
+      "caption": "World Day for Decent Work"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/a646da73.jpg?v=c9d896f2",
+      "caption": "Regional Safeguarding Committee meeting"
+    },
+    {
+      "src": "https://fuadhasan.carrd.co/assets/images/gallery01/d2757d23.jpg?v=c9d896f2",
+      "caption": "Workshop on WASH"
+    }
+  ]
+}
