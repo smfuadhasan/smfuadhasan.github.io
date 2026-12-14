@@ -1,0 +1,130 @@
+const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+const $ = id => document.getElementById(id);
+const say = t => { $("status").textContent = t; };
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const button = (text, onclick, cls = "") => el("button", { type: "button", className: "btn " + cls, textContent: text, onclick });
+
+// [key, label, type]; type: text (default), area, lines, check, or a list of choices
+const profile = [["name","Name"],["title","Title"],["tagline","Tagline","area"],["about_short","Short about (home page)","area"],["about","Full about (CV page)","area"],["photo","Photo link"],["cv_download","CV download link"],["same_as","Your other profile links (one per line)","lines"]];
+const lists = {
+  contact: ["Contact", [["label","Label"],["url","Link"]]],
+  experience: ["Experience", [["role","Role"],["org","Organisation"],["url","Organisation link"],["period","Period"],["place","Place"]]],
+  education: ["Education", [["degree","Degree"],["at","Institution"],["year","Year"]]],
+  training: ["Training", [["title","Title"],["by","Organiser and duration"]]],
+  skills: ["Skills", [["group","Group"],["items","Skills (one per line)","lines"]]],
+  projects: ["Projects", [["title","Title"],["summary","Short summary","area"],["details","Full details","area"],["url","External link"],["slug","Address name (leave as is once shared)"]]],
+  tools: ["Tools", [["title","Title"],["status","Status"],["summary","Summary","area"]]],
+  certifications: ["Certifications", [["title","Title"],["by","Issuer"],["url","Verification link"],["preview","Preview link (image, PDF or Drive file)"]]],
+  publications: ["Publications", [["title","Title"],["url","Link"]]],
+  gallery: ["Gallery", [["src","Picture link"],["caption","Caption"]]]
+};
+const postFields = [["title","Title"],["category","Category",["Articles","Research","Poems"]],["date","Date (YYYY-MM-DD)"],["body","Text","area"],["published","Published (visible on the site)","check"]];
+
+let db, fs, content, current = "profile", dirty = false;
+
+function field(obj, [key, label, type]) {
+  let input;
+  if (Array.isArray(type)) input = el("select", {}, ...type.map(o => el("option", { textContent: o })));
+  else if (type === "area" || type === "lines") input = el("textarea", { rows: key === "body" ? 14 : 4 });
+  else input = el("input", { type: type === "check" ? "checkbox" : "text" });
+  if (type === "check") input.checked = !!obj[key];
+  else input.value = type === "lines" ? (obj[key] || []).join("\n") : obj[key] || (Array.isArray(type) ? type[0] : "");
+  if (Array.isArray(type) && !obj[key]) obj[key] = type[0];
+  input.oninput = input.onchange = () => {
+    dirty = true;
+    obj[key] = type === "check" ? input.checked : type === "lines" ? input.value.split("\n").map(s => s.trim()).filter(Boolean) : input.value;
+  };
+  return type === "check" ? el("label", {}, input, label) : el("label", {}, label, input);
+}
+
+async function saveContent() {
+  try {
+    say("Saving…");
+    await fs.setDoc(fs.doc(db, "site", "content"), content);
+    dirty = false;
+    say("Saved. The public site updates at the next build (up to 6 hours, or run it now on GitHub).");
+  } catch (e) { say("Not saved: " + e.message); }
+}
+
+function show(key) {
+  current = key;
+  const box = $("editor"); box.replaceChildren();
+  for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.key === key);
+  if (key === "posts") return showPosts();
+  if (key === "profile") {
+    box.append(...profile.map(f => field(content, f)));
+  } else {
+    const items = content[key] || (content[key] = []);
+    const move = (i, j) => { if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; dirty = true; show(key); };
+    items.forEach((item, i) => box.append(el("fieldset", {}, ...lists[key][1].map(f => field(item, f)),
+      el("div", { className: "row" }, button("Move up", () => move(i, i - 1)), button("Move down", () => move(i, i + 1)),
+        button("Remove", () => { if (confirm("Remove this entry?")) { items.splice(i, 1); dirty = true; show(key); } }, "danger")))));
+    box.append(el("div", { className: "row" }, button("Add new (at top)", () => { items.unshift({}); dirty = true; show(key); })));
+  }
+  box.append(el("div", { className: "row" }, button("Save changes", saveContent, "primary")));
+}
+
+async function showPosts() {
+  const box = $("editor");
+  try {
+    const snap = await fs.getDocs(fs.collection(db, "posts"));
+    if (current !== "posts") return;
+    const posts = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    box.replaceChildren(el("div", { className: "row" }, button("Write new post", () => editPost({ date: new Date().toLocaleDateString("en-CA"), published: false }), "primary")),
+      ...posts.map(p => el("div", { className: "row" }, button(p.title || "(no title)", () => editPost(p)), el("span", { className: "meta", textContent: `${p.category} · ${p.published ? "published" : "draft"}` }))));
+  } catch (e) { say("Could not load posts: " + e.message); }
+}
+
+function editPost(post) {
+  const { id, ...data } = post;
+  const slug = (data.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  let docId = id;
+  $("editor").replaceChildren(...postFields.map(f => field(data, f)), el("div", { className: "row" },
+    button("Save post", async () => {
+      if (!data.title || !data.body) return say("A post needs a title and text.");
+      const made = data.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+      docId = docId || (made ? made + "-" : "post-") + Date.now().toString(36);
+      try { await fs.setDoc(fs.doc(db, "posts", docId), data); dirty = false; say("Post saved."); }
+      catch (e) { say("Not saved: " + e.message); }
+    }, "primary"),
+    button("Back to list", () => show("posts")),
+    button("Delete", async () => {
+      if (!docId || !confirm("Delete this post for good?")) return;
+      try { await fs.deleteDoc(fs.doc(db, "posts", docId)); dirty = false; show("posts"); }
+      catch (e) { say("Not deleted: " + e.message); }
+    }, "danger")));
+}
+
+async function start() {
+  const config = await (await fetch("config.json", { cache: "no-store" })).json();
+  if (!config.apiKey || !config.projectId) return say("Firebase is not connected yet. Fill in malik/config.json first.");
+  const [app, auth] = await Promise.all([import(V + "firebase-app.js"), import(V + "firebase-auth.js")]);
+  fs = await import(V + "firebase-firestore.js");
+  const firebase = app.initializeApp(config);
+  db = fs.getFirestore(firebase);
+  const session = auth.getAuth(firebase);
+  $("login").onclick = () => auth.signInWithPopup(session, new auth.GoogleAuthProvider()).catch(e => say("Sign-in failed: " + e.message));
+  auth.onAuthStateChanged(session, async user => {
+    $("login").hidden = !!user;
+    $("panel").hidden = true;
+    $("who").replaceChildren();
+    if (!user) return say("Please sign in.");
+    $("who").append(button("Sign out", () => auth.signOut(session)));
+    try {
+      // reading posts is owner-only, so this also checks that the right account signed in
+      await fs.getDocs(fs.collection(db, "posts"));
+      const saved = await fs.getDoc(fs.doc(db, "site", "content"));
+      const starter = await (await fetch("/_src/content.json", { cache: "no-store" })).json();
+      delete starter.posts;
+      content = saved.exists() ? saved.data() : starter;
+      $("tabs").replaceChildren(...[["profile","Profile"], ...Object.entries(lists).map(([k, v]) => [k, v[0]]), ["posts","Writing"]].map(([k, t]) => {
+        const b = button(t, () => show(k)); b.dataset.key = k; return b;
+      }));
+      $("panel").hidden = false;
+      say(saved.exists() ? "Signed in." : "Signed in. Your current site content is loaded. Press Save changes once to store it.");
+      show("profile");
+    } catch (e) { say(`No access for ${user.email}: ${e.message}`); }
+  });
+}
+addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+start().catch(e => say("Could not start: " + e.message));
