@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'fhasan9442@gmail.com'; // the Google account you sign in with
+    }
+    match /site/content {
+      allow read: if true;
+      allow write: if owner();
+    }
+    match /posts/{id} {
+      allow read: if resource.data.published == true || owner();
+      allow write: if owner();
+    }
+  }
+}

@@ -1,8 +1,54 @@
 #!/usr/bin/env python3
 """Builds the site. Edit content.json, then run: python3 _src/build.py"""
-import json, html, pathlib, shutil
+import json, html, pathlib, shutil, re
+import urllib.request, urllib.error
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((ROOT / "_src/content.json").read_text(encoding="utf-8"))
+
+def decode(v):
+    k, x = next(iter(v.items()))
+    if k == "mapValue": return {a: decode(b) for a, b in x.get("fields", {}).items()}
+    if k == "arrayValue": return [decode(a) for a in x.get("values", [])]
+    if k == "integerValue": return int(x)
+    if k == "nullValue": return ""
+    return x
+
+def load_firestore():
+    """Replace the file content with what was saved in the admin panel."""
+    cfg = json.loads((ROOT / "malik/config.json").read_text(encoding="utf-8"))
+    if not cfg.get("projectId") or not cfg.get("apiKey"):
+        print("Firebase not set up yet, using content.json"); return
+    base = f'https://firestore.googleapis.com/v1/projects/{cfg["projectId"]}/databases/(default)/documents'
+    try:
+        with urllib.request.urlopen(f'{base}/site/content?key={cfg["apiKey"]}', timeout=60) as r:
+            C.update({k: decode(v) for k, v in json.load(r).get("fields", {}).items()})
+    except urllib.error.HTTPError as err:
+        if err.code != 404: raise
+        print("Nothing saved in the admin panel yet, using content.json"); return
+    query = {"structuredQuery": {"from": [{"collectionId": "posts"}], "where": {"fieldFilter": {
+        "field": {"fieldPath": "published"}, "op": "EQUAL", "value": {"booleanValue": True}}}}}
+    req = urllib.request.Request(f'{base}:runQuery?key={cfg["apiKey"]}', json.dumps(query).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        found = [x["document"] for x in json.load(r) if "document" in x]
+    posts = [{**{k: decode(v) for k, v in d["fields"].items()}, "slug": d["name"].rsplit("/", 1)[1]} for d in found]
+    C["posts"] = sorted(posts, key=lambda x: x.get("date", ""), reverse=True)
+
+load_firestore()
+
+def slugify(text, used):
+    s = re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-") or "item"
+    n, out = 2, s
+    while out in used: out, n = f"{s}-{n}", n + 1
+    used.add(out); return out
+
+for key in ("projects", "posts"):
+    used = set()
+    for item in C[key]: item["slug"] = slugify(item.get("slug") or item.get("title"), used)
+
+# remove old item pages so deleted or unpublished ones disappear
+for folder in ("projects", "writing"):
+    for child in (ROOT / folder).glob("*"):
+        if child.is_dir(): shutil.rmtree(child)
 BASE = "https://smfuadhasan.github.io"
 e = lambda s: html.escape(str(s), quote=True)
 NAV = [("/", "Home"), ("/cv/", "CV"), ("/projects/", "Projects"), ("/certifications/", "Certifications"), ("/writing/", "Writing"), ("/gallery/", "Gallery")]
@@ -49,11 +95,25 @@ def page(path, title, desc, body, extra=""):
 def jobs(items):
     return "".join(f'<article class="item"><h3>{e(j["role"])}</h3><p>{link(j["url"], j["org"])}</p><p class="meta">{e(j["period"])} · {e(j["place"])}</p></article>' for j in items)
 
+def preview(url):
+    if not url.startswith("https://"): return ""
+    m = re.search(r"drive\.google\.com/file/d/([\w-]+)", url)
+    if m:
+        inner = f'<iframe src="https://drive.google.com/file/d/{m[1]}/preview" loading="lazy" title="Certificate preview"></iframe>'
+    elif url.split("?")[0].lower().endswith(".pdf"):
+        inner = f'<iframe src="{e(url)}#toolbar=0" loading="lazy" title="Certificate preview"></iframe>'
+    else:
+        inner = f'<img src="{e(url)}" alt="Certificate preview" loading="lazy">'
+    return f'<details class="preview"><summary>Preview</summary>{inner}</details>'
+
+def paragraphs(text):
+    return "".join(f"<p>{e(x)}</p>" for x in str(text).split("\n\n") if x.strip())
+
 def certs(items):
     out = ""
     for c in items:
         v = f' {link(c["url"], "Verify", "verify")}' if c.get("url") else ""
-        out += f'<li><strong>{e(c["title"])}</strong> <span class="meta">{e(c.get("by", ""))}</span>{v}</li>'
+        out += f'<li><strong>{e(c["title"])}</strong> <span class="meta">{e(c.get("by", ""))}</span>{v}{preview(c.get("preview", ""))}</li>'
     return f'<ul class="list">{out}</ul>'
 
 def cards(items):
@@ -89,8 +149,8 @@ page("/", C["name"], f'{C["name"]}, {C["title"]} in Bangladesh. {C["tagline"]}',
      f'<script type="application/ld+json">{schema}</script>\n')
 
 edu = "".join(f'<article class="item"><h3>{e(x["degree"])}</h3><p>{e(x["at"])}</p><p class="meta">{e(x["year"])}</p></article>' for x in C["education"])
-trn = '<ul class="list">' + "".join(f'<li><strong>{e(t[0])}</strong> <span class="meta">{e(t[1])}</span></li>' for t in C["training"]) + "</ul>"
-skl = "".join(f'<h3>{e(k)}</h3><ul class="tags">' + "".join(f"<li>{e(s)}</li>" for s in v) + "</ul>" for k, v in C["skills"].items())
+trn = '<ul class="list">' + "".join(f'<li><strong>{e(t["title"])}</strong> <span class="meta">{e(t.get("by", ""))}</span></li>' for t in C["training"]) + "</ul>"
+skl = "".join(f'<h3>{e(g["group"])}</h3><ul class="tags">' + "".join(f"<li>{e(s)}</li>" for s in g["items"]) + "</ul>" for g in C["skills"])
 page("/cv/", "CV", f'Experience, education, training and skills of {C["name"]}.',
      f'<h1>Curriculum Vitae</h1><p>{e(C["about"])}</p><p class="actions">{link(C["cv_download"], "Download CV", "btn")}</p>'
      + section("Experience", jobs(C["experience"])) + section("Education", edu) + section("Training", trn) + section("Skills", skl))
@@ -101,13 +161,13 @@ page("/projects/", "Projects", f'Development and TVET projects {C["name"]} has w
 for p in C["projects"]:
     more = f'<p class="actions">{link(p["url"], "Project details", "btn")}</p>' if p.get("url") else ""
     page(f'/projects/{p["slug"]}/', p["title"], p["summary"],
-         f'<p><a href="/projects/">← All projects</a></p><h1>{e(p["title"])}</h1><p>{e(p["summary"])}</p>{more}')
+         f'<p><a href="/projects/">← All projects</a></p><h1>{e(p["title"])}</h1><p>{e(p["summary"])}</p>{paragraphs(p.get("details", ""))}{more}')
 
 page("/certifications/", "Certifications", f'Certifications held by {C["name"]}.', "<h1>Certifications</h1>" + certs(C["certifications"]))
 cats = "".join(section(c, posts([p for p in C["posts"] if p["category"] == c])) for c in ["Articles", "Research", "Poems"] if c != "Research")
 page("/writing/", "Writing", f'Research, articles and poems by {C["name"]}.', "<h1>Writing</h1>" + section("Research", pubs + (posts([p for p in C["posts"] if p["category"] == "Research"]) if C["posts"] else "")) + cats)
 for p in C["posts"]:
-    body = "".join(f"<p>{e(x)}</p>" for x in p["body"].split("\n\n"))
+    body = paragraphs(p["body"])
     page(f'/writing/{p["slug"]}/', p["title"], p["body"][:150], f'<h1>{e(p["title"])}</h1><div class="post">{body}</div>')
 page("/gallery/", "Gallery", f'Photos from the work of {C["name"]}.', "<h1>Gallery</h1>" + gallery(C["gallery"]))
 

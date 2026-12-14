@@ -82,62 +82,68 @@
     }
   ],
   "training": [
-    [
-      "Advocacy and Communication",
-      "UCEP Bangladesh, 2 days"
-    ],
-    [
-      "ToT: Gender Equality",
-      "UCEP Bangladesh, 2 days"
-    ],
-    [
-      "ToT: Safeguarding, Gender, SRHR, Psychosocial Counselling",
-      "UCEP Bangladesh, 4 days"
-    ],
-    [
-      "PSEA & Harassment Prevention",
-      "UCEP Bangladesh, 2 days"
-    ],
-    [
-      "Orientation on PRA Tools",
-      "Partners in Health and Development, 4 days"
-    ],
-    [
-      "ToT: Women's Empowerment & Safe Migration",
-      "BNPS, 5 days"
-    ],
-    [
-      "Staff Capacity Building on Gender & GBV",
-      "BNPS, 2 days"
-    ]
+    {
+      "title": "Advocacy and Communication",
+      "by": "UCEP Bangladesh, 2 days"
+    },
+    {
+      "title": "ToT: Gender Equality",
+      "by": "UCEP Bangladesh, 2 days"
+    },
+    {
+      "title": "ToT: Safeguarding, Gender, SRHR, Psychosocial Counselling",
+      "by": "UCEP Bangladesh, 4 days"
+    },
+    {
+      "title": "PSEA & Harassment Prevention",
+      "by": "UCEP Bangladesh, 2 days"
+    },
+    {
+      "title": "Orientation on PRA Tools",
+      "by": "Partners in Health and Development, 4 days"
+    },
+    {
+      "title": "ToT: Women's Empowerment & Safe Migration",
+      "by": "BNPS, 5 days"
+    },
+    {
+      "title": "Staff Capacity Building on Gender & GBV",
+      "by": "BNPS, 2 days"
+    }
   ],
-  "skills": {
-    "Professional": [
-      "Gender Equality & Social Inclusion",
-      "Safeguarding, PSEA & Child Protection",
-      "Social Analysis & Community Mobilization",
-      "Training Facilitation & Capacity Building",
-      "Job Placement, Career Counselling & Industry Linkage",
-      "SRHR, MHM & GBV Awareness",
-      "Entrepreneurship Development",
-      "Partnership & Stakeholder Engagement",
-      "Reporting, Documentation & Case Studies",
-      "Youth Engagement"
-    ],
-    "Digital & ICT": [
-      "MS Office & 365",
-      "Google Workspace",
-      "Windows / Linux",
-      "Basic hardware maintenance",
-      "Kobo",
-      "SPSS",
-      "Photoshop",
-      "Illustrator",
-      "Digital Marketing & Social Media",
-      "Video Editing",
-      "YouTube Management"
-    ]
-  },
+  "skills": [
+    {
+      "group": "Professional",
+      "items": [
+        "Gender Equality & Social Inclusion",
+        "Safeguarding, PSEA & Child Protection",
+        "Social Analysis & Community Mobilization",
+        "Training Facilitation & Capacity Building",
+        "Job Placement, Career Counselling & Industry Linkage",
+        "SRHR, MHM & GBV Awareness",
+        "Entrepreneurship Development",
+        "Partnership & Stakeholder Engagement",
+        "Reporting, Documentation & Case Studies",
+        "Youth Engagement"
+      ]
+    },
+    {
+      "group": "Digital & ICT",
+      "items": [
+        "MS Office & 365",
+        "Google Workspace",
+        "Windows / Linux",
+        "Basic hardware maintenance",
+        "Kobo",
+        "SPSS",
+        "Photoshop",
+        "Illustrator",
+        "Digital Marketing & Social Media",
+        "Video Editing",
+        "YouTube Management"
+      ]
+    }
+  ],
   "projects": [
     {
       "slug": "asset",
