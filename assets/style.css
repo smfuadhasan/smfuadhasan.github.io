@@ -39,3 +39,6 @@ figure{margin:0}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-r
 figcaption{font-size:13px;color:var(--mute)}
 .post{font-family:"Noto Serif Bengali",Georgia,serif;font-size:18px;white-space:pre-line}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:18px 0}
+.preview summary{cursor:pointer;font-size:13px;color:var(--accent)}
+.preview img,.preview iframe{width:100%;max-width:520px;border:1px solid var(--line);border-radius:6px}
+.preview iframe{height:380px}
