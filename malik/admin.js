@@ -95,6 +95,18 @@ function editPost(post) {
     }, "danger")));
 }
 
+// First run only: read the starting content. The GitHub copy is the fallback if Pages does not serve _src.
+async function loadStarter() {
+  for (const url of ["/_src/content.json", "https://raw.githubusercontent.com/smfuadhasan/smfuadhasan.github.io/main/_src/content.json"]) {
+    const reply = await fetch(url, { cache: "no-store" });
+    if (!reply.ok) continue;
+    const data = await reply.json();
+    delete data.posts;
+    return data;
+  }
+  throw new Error("could not load _src/content.json");
+}
+
 async function start() {
   const config = await (await fetch("config.json", { cache: "no-store" })).json();
   if (!config.apiKey || !config.projectId) return say("Firebase is not connected yet. Fill in malik/config.json first.");
@@ -114,9 +126,7 @@ async function start() {
       // reading posts is owner-only, so this also checks that the right account signed in
       await fs.getDocs(fs.collection(db, "posts"));
       const saved = await fs.getDoc(fs.doc(db, "site", "content"));
-      const starter = await (await fetch("/_src/content.json", { cache: "no-store" })).json();
-      delete starter.posts;
-      content = saved.exists() ? saved.data() : starter;
+      content = saved.exists() ? saved.data() : await loadStarter();
       $("tabs").replaceChildren(...[["profile","Profile"], ...Object.entries(lists).map(([k, v]) => [k, v[0]]), ["posts","Writing"]].map(([k, t]) => {
         const b = button(t, () => show(k)); b.dataset.key = k; return b;
       }));
