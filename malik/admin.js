@@ -115,12 +115,20 @@ async function start() {
   const firebase = app.initializeApp(config);
   db = fs.getFirestore(firebase);
   const session = auth.getAuth(firebase);
-  $("login").onclick = () => auth.signInWithPopup(session, new auth.GoogleAuthProvider()).catch(e => say("Sign-in failed: " + e.message));
+  const fail = e => say("Sign-in failed: " + (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(e.code) ? "wrong email or password." : e.message));
+  $("login").onclick = () => auth.signInWithPopup(session, new auth.GoogleAuthProvider()).catch(fail);
+  // Email and password form, for signing in on other devices without your personal Google account
+  const email = el("input", { type: "email", autocomplete: "username" });
+  const password = el("input", { type: "password", autocomplete: "current-password" });
+  const form = el("form", { id: "emailLogin", onsubmit: ev => { ev.preventDefault(); auth.signInWithEmailAndPassword(session, email.value.trim(), password.value).catch(fail); } },
+    el("label", {}, "Admin email", email), el("label", {}, "Password", password), el("button", { type: "submit", className: "btn primary", textContent: "Sign in" }));
   auth.onAuthStateChanged(session, async user => {
     $("login").hidden = !!user;
+    form.hidden = !!user;
+    password.value = "";
     $("panel").hidden = true;
     $("who").replaceChildren();
-    if (!user) return say("Please sign in.");
+    if (!user) { $("login").after(form); return say("Please sign in."); }
     $("who").append(button("Sign out", () => auth.signOut(session)));
     try {
       // reading posts is owner-only, so this also checks that the right account signed in
@@ -133,7 +141,7 @@ async function start() {
       $("panel").hidden = false;
       say(saved.exists() ? "Signed in." : "Signed in. Your current site content is loaded. Press Save changes once to store it.");
       show("profile");
-    } catch (e) { say(`No access for ${user.email}: ${e.message}`); }
+    } catch (e) { say(`No access for ${user.email || user.uid}: ${e.message}`); }
   });
 }
 addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
