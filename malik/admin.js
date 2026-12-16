@@ -8,13 +8,13 @@ const button = (text, onclick, cls = "") => el("button", { type: "button", class
 const profile = [["name","Name"],["title","Title"],["tagline","Tagline","area"],["about_short","Short about (home page)","area"],["about","Full about (CV page)","area"],["photo","Photo link"],["cv_download","CV download link"],["same_as","Your other profile links (one per line)","lines"]];
 const lists = {
   contact: ["Contact", [["label","Label"],["url","Link"]]],
-  experience: ["Experience", [["role","Role"],["org","Organisation"],["url","Organisation link"],["period","Period"],["place","Place"]]],
+  experience: ["Experience", [["role","Role"],["org","Organisation"],["url","Organisation link"],["period","Period"],["place","Place"],["note","Department or project (optional)"],["duties","Main responsibilities (one per line)","lines"]]],
   education: ["Education", [["degree","Degree"],["at","Institution"],["year","Year"]]],
   training: ["Training", [["title","Title"],["by","Organiser and duration"]]],
   skills: ["Skills", [["group","Group"],["items","Skills (one per line)","lines"]]],
   projects: ["Projects", [["title","Title"],["summary","Short summary","area"],["details","Full details","area"],["url","External link"],["slug","Address name (leave as is once shared)"]]],
   tools: ["Tools", [["title","Title"],["status","Status"],["summary","Summary","area"]]],
-  certifications: ["Certifications", [["title","Title"],["by","Issuer"],["url","Verification link"],["preview","Preview link (image, PDF or Drive file)"]]],
+  certifications: ["Certifications", [["group","Group (same group names are shown together)"],["title","Title"],["by","Issuer"],["url","Verification link"],["preview","Preview link (image, PDF or Drive file)"]]],
   publications: ["Publications", [["title","Title"],["url","Link"]]],
   gallery: ["Gallery", [["src","Picture link"],["caption","Caption"]]]
 };
@@ -51,6 +51,7 @@ function show(key) {
   const box = $("editor"); box.replaceChildren();
   for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.key === key);
   if (key === "posts") return showPosts();
+  if (key === "backup") return showBackup();
   if (key === "profile") {
     box.append(...profile.map(f => field(content, f)));
   } else {
@@ -62,6 +63,29 @@ function show(key) {
     box.append(el("div", { className: "row" }, button("Add new (at top)", () => { items.unshift({}); dirty = true; show(key); })));
   }
   box.append(el("div", { className: "row" }, button("Save changes", saveContent, "primary")));
+}
+
+function showBackup() {
+  const file = el("input", { type: "file", accept: "application/json,.json" });
+  file.onchange = async () => {
+    try {
+      const data = JSON.parse(await file.files[0].text());
+      if (!data || typeof data !== "object" || Array.isArray(data) || !data.name) throw new Error("this is not a site content file");
+      delete data.posts;
+      if (!confirm("Replace everything in the panel with the contents of this file? Nothing is published until you press Save changes.")) { file.value = ""; return; }
+      content = data; dirty = true;
+      say("File loaded. Check the tabs, then press Save changes below.");
+    } catch (e) { say("Could not load the file: " + e.message); }
+  };
+  $("editor").replaceChildren(
+    el("p", { textContent: "Backup: download everything in the panel as a file you can keep. Writing posts are not included; they are stored separately." }),
+    el("div", { className: "row" }, button("Download backup", () => {
+      const link = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(content, null, 2)], { type: "application/json" })), download: "site-content-" + new Date().toLocaleDateString("en-CA") + ".json" });
+      link.click(); URL.revokeObjectURL(link.href);
+    }, "primary")),
+    el("p", { textContent: "Import: load a content file into the panel. This replaces the current contents here." }),
+    file,
+    el("div", { className: "row" }, button("Save changes", saveContent, "primary")));
 }
 
 async function showPosts() {
@@ -135,7 +159,7 @@ async function start() {
       await fs.getDocs(fs.collection(db, "posts"));
       const saved = await fs.getDoc(fs.doc(db, "site", "content"));
       content = saved.exists() ? saved.data() : await loadStarter();
-      $("tabs").replaceChildren(...[["profile","Profile"], ...Object.entries(lists).map(([k, v]) => [k, v[0]]), ["posts","Writing"]].map(([k, t]) => {
+      $("tabs").replaceChildren(...[["profile","Profile"], ...Object.entries(lists).map(([k, v]) => [k, v[0]]), ["posts","Writing"], ["backup","Backup and import"]].map(([k, t]) => {
         const b = button(t, () => show(k)); b.dataset.key = k; return b;
       }));
       $("panel").hidden = false;
