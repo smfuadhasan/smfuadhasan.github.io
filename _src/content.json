@@ -2,9 +2,9 @@
   "name": "S M Fuad Hasan",
   "title": "Development Practitioner",
   "tagline": "Empowering marginalized children and youth through safeguarding, skills training and inclusive development.",
-  "photo": "https://fuadhasan.carrd.co/assets/images/image01.jpg?v=c9d896f2",
-  "about_short": "Over 7 years in the development and TVET sectors, specializing in social inclusion, gender equality, safeguarding and inclusive technical education for underprivileged communities.",
-  "about": "With over 7 years of experience in the development and TVET sectors, I specialize in social inclusion, gender equality, safeguarding and inclusive technical education for underprivileged communities. I have worked with organizations including UCEP Bangladesh, BESI and BNPS to empower marginalized youth, especially women and persons with disabilities, through skills development, entrepreneurship training and rights-based community engagement.",
+  "photo": "/assets/profile.jpg",
+  "about_short": "Development professional with over 7 years in the NGO and TVET sectors, specializing in program coordination, social inclusion, youth empowerment, employability, gender equality, safeguarding and capacity building.",
+  "about": "Development professional with over 7 years of experience in the NGO and TVET sectors, specializing in program coordination, social inclusion, youth empowerment, employability, gender equality, safeguarding and capacity building. Experienced in training facilitation, stakeholder engagement, reporting, documentation, HR and administrative support, procurement compliance, community engagement and donor-funded project implementation. Skilled in PRA tools, Kobo Toolbox, government liaison and organizational operations.\n\nI have worked with UCEP Bangladesh, BESI and BNPS to empower marginalized youth, especially women and persons with disabilities, through skills development, entrepreneurship training and rights-based community engagement. I lead sessions on child protection and rights, SRHR, psychosocial counselling, GBV prevention and safe migration, and I have contributed to projects such as QuEST, GRiVET, PROTTOY, BYETS, USAID-Bijoyee, TBIP, SICIP and Work in Freedom.\n\nLet's connect if you'd like to collaborate on inclusive development, capacity building or youth-focused programming.",
   "contact": [
     {
       "label": "Email",
@@ -34,29 +34,72 @@
       "role": "Program Associate (Acting)",
       "org": "UCEP Bangladesh",
       "url": "https://www.ucepbd.org",
-      "period": "June 2026 – Present",
-      "place": "Chattogram Region"
+      "period": "June 7, 2026 – Present",
+      "place": "Chattogram Region",
+      "note": "",
+      "duties": [
+        "Coordinate regional program operations, reporting, documentation and administrative functions.",
+        "Prepare and submit management reports, MIS reports, meeting minutes, government and statutory documents, and official correspondence.",
+        "Support HR processes including personnel documentation, leave management, recruitment support and record maintenance.",
+        "Coordinate procurement processes, vendor documentation, compliance requirements and procurement records.",
+        "Organize and support regional meetings, workshops, training events and management activities.",
+        "Maintain organizational records, filing systems, personnel files and statutory documentation with confidentiality.",
+        "Support asset, inventory, vehicle and office resource management to ensure efficient regional operations.",
+        "Liaise with government offices and relevant stakeholders regarding regulatory and administrative requirements.",
+        "Monitor implementation of management decisions and support organizational compliance and reporting requirements."
+      ]
     },
     {
-      "role": "Facilitator: Social Inclusion & Employment",
+      "role": "Facilitator, Social Inclusion",
       "org": "UCEP Bangladesh",
       "url": "https://www.ucepbd.org",
-      "period": "January 2023 – Present",
-      "place": "Chattogram Region"
+      "period": "January 2023 – June 2026",
+      "place": "Chattogram Region",
+      "note": "Department: Program & Innovation",
+      "duties": [
+        "Mobilizing communities, conducting career guidance sessions, and ensuring inclusive trainee selection focusing on gender, disability inclusion and marginalized youth.",
+        "Facilitating job placement, internships, apprenticeships and overseas employment opportunities through employer mapping and sustained industry linkage development.",
+        "Conducting labor market assessments to identify skill gaps and aligning training programs with market demand.",
+        "Facilitating Entrepreneurship Development Training (EDT), supporting business plan development, and mentoring entrepreneurs for sustainable self-employment.",
+        "Organizing job fairs, Employment Coordination Meetings (ECM) and placement-focused events to enhance employment opportunities for trainees and graduates.",
+        "Maintaining employment data in TMS/Job Portal, tracking graduate retention, preparing case studies and generating periodic reports.",
+        "Serving as Gender & Safeguarding Focal Point, leading safeguarding interventions, forming Child Protection Committees and providing psychosocial support when necessary.",
+        "Conducting awareness sessions on gender equality, SRHR, menstrual hygiene, GBV prevention, child rights, climate resilience and resource management.",
+        "Building and maintaining partnerships with employers, government agencies, local NGOs, CSOs, community groups and educational institutions.",
+        "Supporting the promotion of dignity, inclusion and accessibility through social inclusion interventions in schools, TVET institutes and communities.",
+        "Strengthening peer education, community engagement and positive youth development through targeted campaigns and outreach activities.",
+        "Utilizing Kobo Toolbox, PRA tools (FGD, KII, IDI, surveys) and other assessment tools for social inclusion assessments, disability screening (WGQ), monitoring and reporting."
+      ]
     },
     {
       "role": "Education Consultant",
       "org": "BESI Private Limited",
       "url": "https://besibd.com",
       "period": "January 2022 – December 2022",
-      "place": "Panthapath, Dhaka"
+      "place": "Panthapath, Dhaka",
+      "note": "Department: Study Consultancy",
+      "duties": [
+        "Counseled students regarding higher education opportunities, program requirements and career pathways.",
+        "Processed student applications and handled documentation for multiple countries including the UK, USA, Canada, Europe and Asia.",
+        "Maintained application portals, coordinated with partner agencies and ensured timely case updates.",
+        "Supported students with interview preparation, visa requirements and document submission."
+      ]
     },
     {
       "role": "Trainer cum Coordinator",
-      "org": "Bangladesh Nari Progati Sangha",
+      "org": "Bangladesh Nari Progati Sangha (BNPS)",
       "url": "https://bnps.org",
       "period": "October 2019 – December 2021",
-      "place": "Habiganj, Sylhet"
+      "place": "Habiganj, Sylhet",
+      "note": "Project: Work in Freedom (ILO)",
+      "duties": [
+        "Facilitated training on women's empowerment, safe migration, gender equality and workers' rights.",
+        "Developed training modules and tools for community sessions, FGDs and awareness programs.",
+        "Coordinated field operations, stakeholder consultations and training logistics.",
+        "Conducted PRA tools (social mapping, mobility mapping, KII, FGD).",
+        "Built partnerships with local government, employers, migrant-support groups and community networks.",
+        "Organized community events, campaigns and advocacy initiatives on gender equality and safe migration."
+      ]
     }
   ],
   "education": [
@@ -83,58 +126,70 @@
   ],
   "training": [
     {
-      "title": "Advocacy and Communication",
-      "by": "UCEP Bangladesh, 2 days"
+      "title": "ToT on Gender Equality",
+      "by": "UCEP Bangladesh · 2 days · 2025"
     },
     {
-      "title": "ToT: Gender Equality",
-      "by": "UCEP Bangladesh, 2 days"
+      "title": "ToT on Safeguarding, Child Protection, Gender, SRHR and Psychosocial Counselling",
+      "by": "UCEP Bangladesh · 4 days · 2024"
     },
     {
-      "title": "ToT: Safeguarding, Gender, SRHR, Psychosocial Counselling",
-      "by": "UCEP Bangladesh, 4 days"
+      "title": "Training on PSEA & Harassment Prevention",
+      "by": "UCEP Bangladesh · 2 days · 2023"
     },
     {
-      "title": "PSEA & Harassment Prevention",
-      "by": "UCEP Bangladesh, 2 days"
+      "title": "Training on Advocacy and Communication",
+      "by": "UCEP Bangladesh · 3 days"
     },
     {
-      "title": "Orientation on PRA Tools",
-      "by": "Partners in Health and Development, 4 days"
+      "title": "Orientation on PRA Tools (Social Map, Mobility Map, KII, Venn Diagram, FGD)",
+      "by": "Partners in Health and Development (PHD) · 4 days"
     },
     {
-      "title": "ToT: Women's Empowerment & Safe Migration",
-      "by": "BNPS, 5 days"
+      "title": "ToT on Women's Empowerment, Gender Discrimination, Safe Migration and Decent Work",
+      "by": "Bangladesh Nari Progati Sangha (BNPS) · 5 days"
     },
     {
-      "title": "Staff Capacity Building on Gender & GBV",
-      "by": "BNPS, 2 days"
+      "title": "Staff Capacity Building on Gender and GBV",
+      "by": "Bangladesh Nari Progati Sangha (BNPS) · 2 days · 2020"
     }
   ],
   "skills": [
     {
-      "group": "Professional",
+      "group": "Programme and operations",
       "items": [
-        "Gender Equality & Social Inclusion",
+        "Program Coordination & Operations Management",
+        "Reporting & Documentation (MIS, Government, Donor)",
+        "HR Administration & Personnel Record Management",
+        "Procurement Compliance & Vendor Documentation",
+        "Asset, Inventory & Vehicle Management",
+        "Event & Meeting Coordination (RMT, Workshops)",
+        "Government Liaison & Statutory Compliance",
+        "Data Management (Kobo Toolbox, PRA Tools, WGQ)"
+      ]
+    },
+    {
+      "group": "Inclusion, protection and skills development",
+      "items": [
+        "Gender Equality & Social Inclusion (GESI)",
         "Safeguarding, PSEA & Child Protection",
-        "Social Analysis & Community Mobilization",
-        "Training Facilitation & Capacity Building",
-        "Job Placement, Career Counselling & Industry Linkage",
         "SRHR, MHM & GBV Awareness",
-        "Entrepreneurship Development",
+        "Social Analysis & Community Mobilization",
+        "Training Facilitation & Capacity Building (ToT certified)",
+        "Job Placement, Career Counselling & Industry Linkage",
+        "Entrepreneurship Development (EDT)",
         "Partnership & Stakeholder Engagement",
-        "Reporting, Documentation & Case Studies",
         "Youth Engagement"
       ]
     },
     {
-      "group": "Digital & ICT",
+      "group": "Digital and ICT",
       "items": [
         "MS Office & 365",
         "Google Workspace",
         "Windows / Linux",
         "Basic hardware maintenance",
-        "Kobo",
+        "Kobo Toolbox",
         "SPSS",
         "Photoshop",
         "Illustrator",
@@ -221,74 +276,221 @@
   ],
   "certifications": [
     {
+      "group": "National skills certifications (CBTA)",
       "title": "Computer Operation",
-      "by": "BNQF Level III",
-      "url": "https://www.skillsportal.gov.bd/#/rpl/certificate-view/?rplCandidateId=rDRvfFI5pITq81JdzsrOEA%3D%3D"
+      "by": "BNQF Level III · 2024",
+      "url": "https://www.skillsportal.gov.bd/#/rpl/certificate-view/?rplCandidateId=rDRvfFI5pITq81JdzsrOEA%3D%3D",
+      "preview": ""
     },
     {
+      "group": "National skills certifications (CBTA)",
       "title": "IT Support Technician",
-      "by": "NTVQF Level I",
-      "url": "http://www.btebcbt.gov.bd/utility/certified_list_anytext?search=14107236323000004"
+      "by": "NTVQF Level I · 2023",
+      "url": "http://www.btebcbt.gov.bd/utility/certified_list_anytext?search=14107236323000004",
+      "preview": ""
     },
     {
+      "group": "National skills certifications (CBTA)",
       "title": "Rod Binding",
       "by": "BNQF Level II",
-      "url": "https://www.skillsportal.gov.bd/#/rpl/certificate-view/?rplCandidateId=JtD0iAeOr8RbgTqlEoHNRQ%3D%3D"
+      "url": "https://www.skillsportal.gov.bd/#/rpl/certificate-view/?rplCandidateId=JtD0iAeOr8RbgTqlEoHNRQ%3D%3D",
+      "preview": ""
     },
     {
+      "group": "Safeguarding and inclusion",
       "title": "Child Rights & Protection",
       "by": "UNICEF Agora",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
+      "group": "Safeguarding and inclusion",
+      "title": "Rights of Persons with Disabilities",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Safeguarding and inclusion",
+      "title": "Disability Inclusion in Humanitarian Coordination",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Safeguarding and inclusion",
+      "title": "Safeguarding Practices",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Gender equality",
       "title": "Gender IQ",
       "by": "UN Women",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
+      "group": "Gender equality",
+      "title": "Gender-Transformative Approaches (Foundations, Adolescent Girls, Child Marriage)",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Gender equality",
+      "title": "Gender Equality in Humanitarian Action",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "MEAL and data",
+      "title": "MEAL Essential",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "MEAL and data",
       "title": "KoboToolbox",
       "by": "UNICEF Agora",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
-      "title": "Safe Migration & Human Trafficking",
-      "by": "USAID",
-      "url": ""
+      "group": "MEAL and data",
+      "title": "Inequality Monitoring",
+      "by": "",
+      "url": "",
+      "preview": ""
     },
     {
-      "title": "GBV in Emergencies",
-      "by": "UNICEF",
-      "url": ""
-    },
-    {
+      "group": "MEAL and data",
       "title": "Google Analytics",
       "by": "Google",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
+      "group": "Digital and IT",
+      "title": "Adobe Photoshop and Illustrator",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Digital and IT",
+      "title": "Digital Security",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Digital and IT",
       "title": "Cyber Hygiene",
       "by": "Sajida Foundation",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
+      "group": "Digital and IT",
+      "title": "Troubleshooting (Security, File, Internet, Projector)",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Protection and health",
+      "title": "PSEAH",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Protection and health",
+      "title": "Clinical Management of Rape / IPV",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Protection and health",
+      "title": "COVID-19 Occupational Health and Safety",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Protection and health",
+      "title": "GBV in Emergencies",
+      "by": "UNICEF",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Project management and AI",
+      "title": "Project Management",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Project management and AI",
+      "title": "AI for Business",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Project management and AI",
+      "title": "AI for Operations",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Migration and livelihoods",
+      "title": "Safe Migration & Human Trafficking",
+      "by": "USAID",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Migration and livelihoods",
+      "title": "Pre-Departure Overseas Employment",
+      "by": "",
+      "url": "",
+      "preview": ""
+    },
+    {
+      "group": "Migration and livelihoods",
       "title": "Green Entrepreneurship",
       "by": "",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
+      "group": "Other courses",
       "title": "SDGs for Youth: My Goal, My Responsibility",
       "by": "",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
+      "group": "Other courses",
       "title": "Indigenous Peoples and Biodiversity Linkages",
       "by": "",
-      "url": ""
+      "url": "",
+      "preview": ""
     },
     {
+      "group": "Other courses",
       "title": "Effective Communication for Indigenous Leaders",
       "by": "",
-      "url": ""
+      "url": "",
+      "preview": ""
     }
   ],
   "publications": [
