@@ -22,7 +22,77 @@ const postFields = [["title","Title"],["category","Category",["Articles","Resear
 
 let db, fs, content, current = "profile", dirty = false;
 
+// Formatting: the same rules the site build uses (HTML is never passed through)
+const ALLOWED = /^(https?:\/\/|mailto:|tel:|\/|#)/i;
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function inlineMd(text) {
+  const keep = [], stash = h => "\u0000" + (keep.push(h) - 1) + "\u0000";
+  let t = esc(text);
+  t = t.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
+    url = url.replace(/&amp;/g, "&");
+    return ALLOWED.test(url) ? stash('<a href="' + esc(url).replace(/"/g, "&quot;") + '">' + label + "</a>") : label;
+  });
+  t = t.replace(/`([^`\n]+)`/g, (m, c) => stash("<code>" + c + "</code>"));
+  t = t.replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, "<strong>$1</strong>");
+  t = t.replace(/(?<![*\p{L}\p{N}_])\*(?![\s*])(.+?)(?<![\s*])\*(?![*\p{L}\p{N}_])/gu, "<em>$1</em>");
+  return t.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]);
+}
+function mdToHtml(text) {
+  const lines = String(text).replace(/\r\n/g, "\n").split("\n"), out = [];
+  let para = [], i = 0;
+  const flush = () => { if (para.length) out.push("<p>" + para.map(inlineMd).join("<br>") + "</p>"); para = []; };
+  while (i < lines.length) {
+    const l = lines[i].replace(/\s+$/, "");
+    if (!l.trim()) { flush(); i++; continue; }
+    let m = l.match(/^(#{1,3})\s+(.+)/);
+    if (m) { flush(); const n = m[1].length + 1; out.push(`<h${n}>${inlineMd(m[2])}</h${n}>`); i++; continue; }
+    if (/^(-{3,}|\*{3,})$/.test(l.trim())) { flush(); out.push("<hr>"); i++; continue; }
+    const kinds = { ul: /^[-*]\s+/, ol: /^\d+[.)]\s+/, quote: /^>\s?/ };
+    const kind = Object.keys(kinds).find(k => kinds[k].test(l));
+    if (kind) {
+      flush(); const items = [];
+      while (i < lines.length && kinds[kind].test(lines[i].replace(/\s+$/, ""))) { items.push(lines[i].replace(/\s+$/, "").replace(kinds[kind], "")); i++; }
+      out.push(kind === "quote" ? "<blockquote><p>" + items.map(inlineMd).join("<br>") + "</p></blockquote>" : `<${kind}>` + items.map(x => "<li>" + inlineMd(x) + "</li>").join("") + `</${kind}>`);
+      continue;
+    }
+    para.push(l); i++;
+  }
+  flush();
+  return out.join("");
+}
+
+function richField(obj, key, label, rows) {
+  const input = el("textarea", { rows, value: obj[key] || "" });
+  const preview = el("div", { className: "pv prose", hidden: true });
+  const send = () => input.dispatchEvent(new Event("input"));
+  const wrap = (before, after, sample) => {
+    const a = input.selectionStart, b = input.selectionEnd, chosen = input.value.slice(a, b) || sample;
+    input.setRangeText(before + chosen + after, a, b, "end");
+    input.focus(); input.setSelectionRange(a + before.length, a + before.length + chosen.length); send();
+  };
+  const prefix = make => {
+    const a = input.value.lastIndexOf("\n", input.selectionStart - 1) + 1;
+    let b = input.value.indexOf("\n", input.selectionEnd); if (b < 0) b = input.value.length;
+    const block = input.value.slice(a, b).split("\n").map(make).join("\n");
+    input.setRangeText(block, a, b, "end"); input.focus(); send();
+  };
+  input.oninput = () => { dirty = true; obj[key] = input.value; if (!preview.hidden) preview.innerHTML = mdToHtml(input.value); };
+  const tool = (text, title, fn) => { const b = button(text, fn); b.title = title; b.classList.add("tool"); return b; };
+  const bar = el("div", { className: "row" },
+    tool("B", "Bold", () => wrap("**", "**", "bold text")),
+    tool("I", "Italic", () => wrap("*", "*", "italic text")),
+    tool("Link", "Link", () => { const a = input.selectionStart, shown = input.value.slice(a, input.selectionEnd) || "link text"; input.setRangeText(`[${shown}](https://)`, a, input.selectionEnd, "end"); input.focus(); const p = a + shown.length + 3; input.setSelectionRange(p + 8, p + 8); send(); }),
+    tool("Heading", "Heading", () => prefix(x => x.replace(/^#+\s*/, "").replace(/^/, "## "))),
+    tool("• List", "Bullet list", () => prefix(x => "- " + x.replace(/^[-*]\s+/, ""))),
+    tool("1. List", "Numbered list", () => { let n = 0; prefix(x => ++n + ". " + x.replace(/^\d+[.)]\s+/, "")); }),
+    tool("Quote", "Quote", () => prefix(x => "> " + x.replace(/^>\s?/, ""))),
+    tool("Preview", "Show or hide the preview", () => { preview.hidden = !preview.hidden; if (!preview.hidden) preview.innerHTML = mdToHtml(input.value); }));
+  return el("div", { className: "rich" }, el("span", { className: "cap", textContent: label }), bar, input,
+    el("small", { className: "hint", textContent: "Formatting: **bold**  *italic*  [text](https://link)  ## heading  - list  > quote. A new line stays a new line, so poems keep their lines." }), preview);
+}
+
 function field(obj, [key, label, type]) {
+  if (type === "area") return richField(obj, key, label, key === "body" ? 16 : 5);
   let input;
   if (Array.isArray(type)) input = el("select", {}, ...type.map(o => el("option", { textContent: o })));
   else if (type === "area" || type === "lines") input = el("textarea", { rows: key === "body" ? 14 : 4 });

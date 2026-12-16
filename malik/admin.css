@@ -8,3 +8,8 @@ input[type=checkbox]{width:auto;display:inline;margin-right:6px}
 fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 14px;padding:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 #status{min-height:1.6em;color:var(--accent);position:sticky;top:0;background:var(--bg);margin:0 0 12px}
+.rich{margin-bottom:12px}.rich .cap{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.rich .row{margin:0 0 6px;gap:6px}.rich .tool{padding:3px 10px;font-size:13px}.rich .tool:first-child{font-weight:700}
+.hint{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.pv{border:1px dashed var(--line);border-radius:6px;padding:10px 14px;margin-top:8px;background:#fff}
+.pv[hidden]{display:none}
