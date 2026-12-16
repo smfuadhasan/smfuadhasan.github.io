@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f6e63"/><text x="32" y="43" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">FH</text></svg>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.3.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 500 500" style="enable-background:new 0 0 500 500;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#0F172A;}
+	.st1{fill:#F8FAFC;}
+	.st2{fill:#E2B04A;}
+	.st3{fill:none;stroke:#334155;stroke-width:1.5;}
+	.st4{enable-background:new    ;}
+	.st5{fill:url(#SVGID_1_);}
+	.st6{fill:#001E55;}
+	.st7{fill:#100F0F;}
+	.st8{fill:#100F0F;fill-opacity:0.9843;}
+	.st9{fill:#100F0F;fill-opacity:0.9373;}
+</style>
+<rect class="st0" width="500" height="500"/>
+<g transform="translate(48, 40)">
+	<g transform="scale(1.5625) translate(-18, -18)">
+		<path class="st1" d="M19.28,24.4h184l-32,48h-104v56h104l-32,48h-72v104h-48V24.4z"/>
+		<path class="st2" d="M227.28,24.4h48v256h-48v-104h-64l32-48h32V24.4z"/>
+	</g>
+</g>
+</svg>
