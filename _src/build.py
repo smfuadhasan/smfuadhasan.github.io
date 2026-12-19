@@ -45,6 +45,23 @@ for key in ("projects", "posts"):
     used = set()
     for item in C[key]: item["slug"] = slugify(item.get("slug") or item.get("title"), used)
 
+def order_certificates():
+    """Group certificates by category and show categories in the order set in the admin panel.
+    Names are matched ignoring capitals and extra spaces, so 'Gender  Equality' and 'gender equality' are one category."""
+    norm = lambda x: " ".join(str(x or "").split()).casefold()
+    names, order = {}, []
+    for c in C.get("cert_categories", []):
+        n = " ".join(str(c.get("name", "") if isinstance(c, dict) else c).split())
+        if n and norm(n) not in names: names[norm(n)] = n; order.append(norm(n))
+    for c in C["certifications"]:
+        k = norm(c.get("group"))
+        if k not in names: names[k] = " ".join(str(c.get("group") or "").split()) or "Other"; order.append(k)
+        c["group"], c["_key"] = names[k], k
+    if "" in order: order.remove(""); order.append("")  # certificates without a category go last
+    C["certifications"] = [c for k in order for c in C["certifications"] if c["_key"] == k]
+
+order_certificates()
+
 # remove old item pages so deleted or unpublished ones disappear
 for folder in ("projects", "writing"):
     for child in (ROOT / folder).glob("*"):
