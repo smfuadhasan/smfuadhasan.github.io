@@ -13,7 +13,7 @@ const lists = {
   training: ["Training", [["title","Title"],["by","Organiser and duration"]]],
   skills: ["Skills", [["group","Group"],["items","Skills (one per line)","lines"]]],
   projects: ["Projects", [["title","Title"],["summary","Short summary","area"],["details","Full details","area"],["url","External link"],["slug","Address name (leave as is once shared)"]]],
-  tools: ["Tools", [["title","Title"],["status","Status"],["summary","Summary","area"]]],
+  tools: ["Tools", [["title","Title"],["status","Short status badge (for example: Published, In testing)"],["summary","Short description (one or two sentences, shown on the card)","area"],["details","Full description (shown on the tool's own page)","area"],["url","Main link (shows an Open button)"],["slug","Address name (leave as is once shared)"]]],
   cert_categories: ["Certificate categories", [["name","Category name"]]],
   certifications: ["Certifications", [["group","Category","categories"],["title","Title"],["by","Issuer"],["url","Verification link"],["preview","Preview link (image, PDF or Drive file)"]]],
   publications: ["Publications", [["title","Title"],["url","Link"]]],
