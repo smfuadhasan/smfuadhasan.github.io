@@ -13,3 +13,7 @@ fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 14px;padding:
 .hint{display:block;color:var(--mute);font-size:12px;margin-top:4px}
 .pv{border:1px dashed var(--line);border-radius:6px;padding:10px 14px;margin-top:8px;background:#fff}
 .pv[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.filters>*{flex:1 1 200px}
+details.entry{border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:8px}
+details.entry>summary{padding:10px 14px;cursor:pointer;font-weight:600}
+details.entry>fieldset{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
