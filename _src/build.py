@@ -41,7 +41,7 @@ def slugify(text, used):
     while out in used: out, n = f"{s}-{n}", n + 1
     used.add(out); return out
 
-for key in ("projects", "posts"):
+for key in ("projects", "posts", "tools"):
     used = set()
     for item in C[key]: item["slug"] = slugify(item.get("slug") or item.get("title"), used)
 
@@ -63,7 +63,7 @@ def order_certificates():
 order_certificates()
 
 # remove old item pages so deleted or unpublished ones disappear
-for folder in ("projects", "writing"):
+for folder in ("projects", "writing", "tools"):
     for child in (ROOT / folder).glob("*"):
         if child.is_dir(): shutil.rmtree(child)
 BASE = "https://smfuadhasan.github.io"
@@ -237,13 +237,24 @@ page("/cv/", "CV", f'Experience, education, training and skills of {C["name"]}.'
      f'<h1>Curriculum Vitae</h1>{paragraphs(C["about"])}<p class="actions">{link(C["cv_download"], "Download CV", "btn")}</p>'
      + section("Experience", jobs(C["experience"], True)) + section("Education", edu) + section("Training", trn) + section("Skills", skl))
 
-tools = "".join(f'<article class="item"><h3>{e(t["title"])} <span class="badge">{e(t["status"])}</span></h3><p>{inline(t["summary"])}</p></article>' for t in C["tools"])
+def tool_cards(items):
+    return '<div class="grid">' + "".join(
+        f'<a class="card" href="/tools/{t["slug"]}/"><h3>{e(t["title"])}</h3>'
+        + (f'<p><span class="badge">{e(t["status"])}</span></p>' if t.get("status") else "")
+        + f'<p>{e(plain(t.get("summary", ""))[:160])}</p></a>' for t in items) + "</div>"
+tools = tool_cards(C["tools"])
 page("/projects/", "Projects", f'Development and TVET projects {C["name"]} has worked on.',
      "<h1>Projects</h1>" + cards(C["projects"]) + section("Tools I've built", tools))
 for p in C["projects"]:
     more = f'<p class="actions">{link(p["url"], "Project details", "btn")}</p>' if p.get("url") else ""
     page(f'/projects/{p["slug"]}/', p["title"], plain(p["summary"]),
          f'<p><a href="/projects/">← All projects</a></p><h1>{e(p["title"])}</h1>{paragraphs(p["summary"])}{paragraphs(p.get("details", ""))}{more}')
+
+for t in C["tools"]:
+    badge = f' <span class="badge">{e(t["status"])}</span>' if t.get("status") else ""
+    visit = f'<p class="actions">{link(t["url"], "Open", "btn")}</p>' if t.get("url") else ""
+    page(f'/tools/{t["slug"]}/', t["title"], plain(t.get("summary", ""))[:160] or t["title"],
+         f'<p><a href="/projects/">← Projects and tools</a></p><h1>{e(t["title"])}{badge}</h1>{paragraphs(t.get("summary", ""))}{paragraphs(t.get("details", ""))}{visit}')
 
 page("/certifications/", "Certifications", f'Certifications held by {C["name"]}.', "<h1>Certifications</h1>" + certs(C["certifications"], True))
 cats = "".join(section(c, posts([p for p in C["posts"] if p["category"] == c])) for c in ["Articles", "Research", "Poems"] if c != "Research")
