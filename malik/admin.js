@@ -14,13 +14,33 @@ const lists = {
   skills: ["Skills", [["group","Group"],["items","Skills (one per line)","lines"]]],
   projects: ["Projects", [["title","Title"],["summary","Short summary","area"],["details","Full details","area"],["url","External link"],["slug","Address name (leave as is once shared)"]]],
   tools: ["Tools", [["title","Title"],["status","Status"],["summary","Summary","area"]]],
-  certifications: ["Certifications", [["group","Group (same group names are shown together)"],["title","Title"],["by","Issuer"],["url","Verification link"],["preview","Preview link (image, PDF or Drive file)"]]],
+  cert_categories: ["Certificate categories", [["name","Category name"]]],
+  certifications: ["Certifications", [["group","Category","categories"],["title","Title"],["by","Issuer"],["url","Verification link"],["preview","Preview link (image, PDF or Drive file)"]]],
   publications: ["Publications", [["title","Title"],["url","Link"]]],
   gallery: ["Gallery", [["src","Picture link"],["caption","Caption"]]]
 };
 const postFields = [["title","Title"],["category","Category",["Articles","Research","Poems"]],["date","Date (YYYY-MM-DD)"],["body","Text","area"],["published","Published (visible on the site)","check"]];
 
 let db, fs, content, current = "profile", dirty = false;
+const titleKey = { contact: "label", experience: "role", education: "degree", training: "title", skills: "group", projects: "title", tools: "title", certifications: "title", cert_categories: "name", publications: "title", gallery: "caption" };
+const view = {};               // search text and category filter, remembered for each tab
+const opened = new WeakSet();  // entries you have expanded stay open while you reorder
+
+// Make certificate categories consistent: one list of categories, every certificate pointing at one of them
+function prepareContent() {
+  const norm = s => String(s || "").split(/\s+/).join(" ").trim();
+  const cats = (content.cert_categories || []).filter(c => c && norm(c.name)).map(c => ({ name: norm(c.name) }));
+  const seen = new Map();
+  cats.forEach(c => { if (!seen.has(c.name.toLowerCase())) seen.set(c.name.toLowerCase(), c.name); });
+  content.certifications = content.certifications || [];
+  content.certifications.forEach(c => {
+    const g = norm(c.group);
+    if (!g) { c.group = ""; return; }
+    if (!seen.has(g.toLowerCase())) { seen.set(g.toLowerCase(), g); cats.push({ name: g }); }
+    c.group = seen.get(g.toLowerCase());
+  });
+  content.cert_categories = cats.filter((c, i) => cats.findIndex(d => d.name.toLowerCase() === c.name.toLowerCase()) === i);
+}
 
 // Formatting: the same rules the site build uses (HTML is never passed through)
 const ALLOWED = /^(https?:\/\/|mailto:|tel:|\/|#)/i;
@@ -94,6 +114,14 @@ function richField(obj, key, label, rows) {
 function field(obj, [key, label, type]) {
   if (type === "area") return richField(obj, key, label, key === "body" ? 16 : 5);
   let input;
+  if (type === "categories") {
+    const names = (content.cert_categories || []).map(c => c.name);
+    if (obj[key] && !names.includes(obj[key])) names.push(obj[key]);
+    input = el("select", {}, el("option", { value: "", textContent: "(no category)" }), ...names.map(n => el("option", { value: n, textContent: n })));
+    input.value = obj[key] || "";
+    input.onchange = () => { dirty = true; obj[key] = input.value; };
+    return el("label", {}, label, input);
+  }
   if (Array.isArray(type)) input = el("select", {}, ...type.map(o => el("option", { textContent: o })));
   else if (type === "area" || type === "lines") input = el("textarea", { rows: key === "body" ? 14 : 4 });
   else input = el("input", { type: type === "check" ? "checkbox" : "text" });
@@ -126,11 +154,55 @@ function show(key) {
     box.append(...profile.map(f => field(content, f)));
   } else {
     const items = content[key] || (content[key] = []);
-    const move = (i, j) => { if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; dirty = true; show(key); };
-    items.forEach((item, i) => box.append(el("fieldset", {}, ...lists[key][1].map(f => field(item, f)),
-      el("div", { className: "row" }, button("Move up", () => move(i, i - 1)), button("Move down", () => move(i, i + 1)),
-        button("Remove", () => { if (confirm("Remove this entry?")) { items.splice(i, 1); dirty = true; show(key); } }, "danger")))));
-    box.append(el("div", { className: "row" }, button("Add new (at top)", () => { items.unshift({}); dirty = true; show(key); })));
+    const state = view[key] || (view[key] = { text: "", cat: "" });
+    const list = el("div"), count = el("small", { className: "hint" });
+    const shown = () => items.map((it, i) => i).filter(i => {
+      const it = items[i];
+      if (state.text && !JSON.stringify(Object.values(it)).toLowerCase().includes(state.text.toLowerCase())) return false;
+      if (key === "certifications" && state.cat) return state.cat === "__none" ? !it.group : it.group === state.cat;
+      return true;
+    });
+    const redraw = () => {
+      const visible = shown();
+      count.textContent = `Showing ${visible.length} of ${items.length}`;
+      const swap = (i, dir) => { const j = visible[visible.indexOf(i) + dir]; if (j === undefined) return; [items[i], items[j]] = [items[j], items[i]]; dirty = true; redraw(); };
+      const edge = (i, top) => { const [it] = items.splice(i, 1); if (top) items.unshift(it); else items.push(it); dirty = true; redraw(); };
+      list.replaceChildren(...visible.map(i => {
+        const item = items[i];
+        const name = el("span"), tag = el("small", { className: "meta" });
+        const label = () => { name.textContent = item[titleKey[key]] || "(untitled)"; tag.textContent = key === "certifications" && item.group ? " · " + item.group : ""; };
+        label();
+        const remove = button("Remove", () => {
+          if (!confirm("Remove this entry?")) return;
+          if (key === "cert_categories") content.certifications.forEach(c => { if (c.group === item.name) c.group = ""; });
+          items.splice(i, 1); dirty = true; redraw();
+        }, "danger");
+        const box = el("details", { className: "entry", open: opened.has(item) }, el("summary", {}, name, tag),
+          el("fieldset", {}, ...lists[key][1].map(f => field(item, f)),
+            el("div", { className: "row" }, button("Move up", () => swap(i, -1)), button("Move down", () => swap(i, 1)),
+              button("To top", () => edge(i, true)), button("To bottom", () => edge(i, false)), remove)));
+        box.ontoggle = () => { if (box.open) opened.add(item); else opened.delete(item); };
+        box.addEventListener("input", label); box.addEventListener("change", label);
+        if (key === "cert_categories") {  // renaming a category renames it on its certificates too
+          const input = box.querySelector("input"); let prev = item.name;
+          input.addEventListener("input", () => { content.certifications.forEach(c => { if (c.group === prev) c.group = input.value; }); prev = input.value; });
+        }
+        return box;
+      }));
+    };
+    const search = el("input", { type: "search", placeholder: "Search this list", value: state.text, oninput: () => { state.text = search.value; redraw(); } });
+    const bar = el("div", { className: "filters" }, search);
+    if (key === "certifications") {
+      const pick = el("select", { onchange: () => { state.cat = pick.value; redraw(); } },
+        el("option", { value: "", textContent: "All categories" }), ...content.cert_categories.map(c => el("option", { value: c.name, textContent: c.name })), el("option", { value: "__none", textContent: "(no category)" }));
+      pick.value = state.cat; bar.append(pick);
+    }
+    box.append(bar, count, list);
+    redraw();
+    box.append(el("div", { className: "row" }, button("Add new (at top)", () => {
+      const it = key === "certifications" && state.cat && state.cat !== "__none" ? { group: state.cat } : {};
+      items.unshift(it); opened.add(it); state.text = ""; dirty = true; show(key);
+    })));
   }
   box.append(el("div", { className: "row" }, button("Save changes", saveContent, "primary")));
 }
@@ -143,7 +215,7 @@ function showBackup() {
       if (!data || typeof data !== "object" || Array.isArray(data) || !data.name) throw new Error("this is not a site content file");
       delete data.posts;
       if (!confirm("Replace everything in the panel with the contents of this file? Nothing is published until you press Save changes.")) { file.value = ""; return; }
-      content = data; dirty = true;
+      content = data; prepareContent(); dirty = true;
       say("File loaded. Check the tabs, then press Save changes below.");
     } catch (e) { say("Could not load the file: " + e.message); }
   };
@@ -229,6 +301,7 @@ async function start() {
       await fs.getDocs(fs.collection(db, "posts"));
       const saved = await fs.getDoc(fs.doc(db, "site", "content"));
       content = saved.exists() ? saved.data() : await loadStarter();
+      prepareContent();
       $("tabs").replaceChildren(...[["profile","Profile"], ...Object.entries(lists).map(([k, v]) => [k, v[0]]), ["posts","Writing"], ["backup","Backup and import"]].map(([k, t]) => {
         const b = button(t, () => show(k)); b.dataset.key = k; return b;
       }));
